@@ -1,0 +1,46 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "bizarro0x13", email = "bizarro0x13@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastapi>=0.168.4",
+    "langchain>=1.5.3",
+    "langchain-anthropic>=1.9.0",
+    "langchain-chroma>=1.2.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.3",
+    "langchain-experimental>=0.4.2",
+    "langchain-gemini>=0.1.1",
+    "langchain-google-genai>=4.6.0",
+    "langchain-huggingface>=1.3.0",
+    "langchain-openai>=1.8.8",
+    "langchain-postgres>=0.0.19",
+    "langgraph>=1.3.1",
+    "ollama>=0.6.5",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.1",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+    "slowapi>=0.1.10",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+rag = "rag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

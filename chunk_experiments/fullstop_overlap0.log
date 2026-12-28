@@ -1,0 +1,81 @@
+Original text length: 766 characters
+
+======================================================================
+1. CHUNKING  (split on full stops, overlap=0)
+======================================================================
+
+--- chunk 0  (78 chars) ---
+LangChain is a framework for building applications powered by language models.
+
+--- chunk 1  (49 chars) ---
+It was created by Harrison Chase in October 2022.
+
+--- chunk 2  (74 chars) ---
+It provides components such as models, prompts, chains, agents and memory.
+
+--- chunk 3  (91 chars) ---
+LangGraph is a library for building stateful, multi-actor applications on top of LangChain.
+
+--- chunk 4  (142 chars) ---
+Its key features are state management, cycles and loops, human-in-the-loop review and persistence, so an agent can pause, resume and remember.
+
+--- chunk 5  (41 chars) ---
+Chroma is an open-source vector database.
+
+--- chunk 6  (118 chars) ---
+It stores text chunks together with their embeddings and finds the chunks whose vectors are closest to a query vector.
+
+--- chunk 7  (44 chars) ---
+Embeddings turn text into a list of numbers.
+
+--- chunk 8  (118 chars) ---
+Texts with similar meaning get vectors that point in similar directions, which is what makes semantic search possible.
+
+Notice: chunks break at paragraph/sentence boundaries where possible,
+and neighbouring chunks repeat about OVERLAP characters of each other.
+
+======================================================================
+2. EMBEDDINGS  (text -> vector of numbers)
+======================================================================
+Each text becomes a vector of 384 numbers. First 5 of text 0:
+  [-0.081, -0.023, -0.014, 0.001, -0.062]
+
+Cosine similarity (1.0 = same direction = same meaning):
+  [0] vs [1]: 0.859
+  [0] vs [2]: 0.058
+  [1] vs [2]: 0.011
+  -> [0] and [1] mean the same thing, so they score higher than [0] vs [2].
+
+======================================================================
+3. RETRIEVAL  (store chunks, search with top_k=2)
+======================================================================
+
+Question: Who created LangChain?
+  distance=0.754  |  LangChain is a framework for building applications powered by language models....
+  distance=1.011  |  LangGraph is a library for building stateful, multi-actor applications on top of LangChain...
+
+Question: What is LangGraph good for?
+  distance=0.734  |  LangGraph is a library for building stateful, multi-actor applications on top of LangChain...
+  distance=1.085  |  LangChain is a framework for building applications powered by language models....
+
+Question: How does a vector database find relevant text?
+  distance=0.555  |  It stores text chunks together with their embeddings and finds the chunks whose vectors ar...
+  distance=0.803  |  Texts with similar meaning get vectors that point in similar directions, which is what mak...
+
+(Chroma returns a DISTANCE: lower = closer = more relevant.)
+
+======================================================================
+4. RAG  (retrieved chunks + question -> LLM answer)
+======================================================================
+
+Q: Who created LangChain?
+A: I don't know. The context describes what LangChain is but doesn't say who created it.
+
+Q: What is LangGraph good for?
+A: LangGraph is a library for building stateful, multi-actor applications on top of LangChain.
+
+Q: How does a vector database find relevant text?
+A: A vector database stores text chunks along with their embeddings and finds the chunks whose vectors are closest to a query vector. Because texts with similar meaning get vectors that point in similar directions, this closeness enables semantic search.
+
+Try this: set TOP_K = 1, or CHUNK_SIZE = 60, and rerun. Watch what gets retrieved
+and whether the answer still holds.
